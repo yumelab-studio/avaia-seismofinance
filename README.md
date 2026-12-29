@@ -1,97 +1,32 @@
-<h1 align="center">🌊 SeismoFinance</h1>
-
-<h2 align="center">Predicting Market Reactions to Major Earthquakes</h2>
+<h1 align="center">SeismoFinance</h1>
 
 <p align="center">
-  <b>Financial Time-Series Forecasting with Earthquake-Derived Features</b><br>
-  Practical Application of AI Course Project
+  <strong>Can earthquake data help predict a Japanese insurer’s next-day return?</strong><br>
+  Practical Application of AI · AVAIA · 2011–2023
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-009FE3?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Data-Seismic%20%2B%20Financial-00BFA6?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Model-LSTM%20Classifier-0077B6?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Macro%20F1-0.3622-00A6D6?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/License-MIT-0B1F33?style=for-the-badge"/>
+  <a href="notebooks/07_final_demo.ipynb"><img alt="Open the demo notebook" src="https://img.shields.io/badge/Open_demo-Notebook_07-0077B6?style=for-the-badge"></a>
+  <a href="poster/final_poster_AVAIA.png"><img alt="View project poster" src="https://img.shields.io/badge/View-Poster-00877B?style=for-the-badge"></a>
+  <a href="#results"><img alt="Compare seven models" src="https://img.shields.io/badge/Compare-7_models-0B1F33?style=for-the-badge"></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Signal-SELL%20%7C%20HOLD%20%7C%20BUY-00BFA6?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Stock-8766.T-0077B6?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Market-Nikkei%20225-009FE3?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Study%20Period-2011--2023-0B1F33?style=flat-square"/>
-</p>
+[Data](#data-sources) · [Features](#feature-engineering) · [Architecture](#model-architecture) · [Charts](#visual-analysis) · [Run locally](#installation) · [Team](#team-contributions)
 
----
+## What the model predicts
 
-<p align="center">
-  <a href="#project-overview">Overview</a> •
-  <a href="#methodology">Methodology</a> •
-  <a href="#model-architecture">Model</a> •
-  <a href="#results">Results</a> •
-  <a href="#visual-analysis">Visuals</a> •
-  <a href="#final-poster">Poster</a>
-</p>
+We use ten trading days of market and earthquake features to classify the next day's return for Tokio Marine Holdings (`8766.T`) relative to the Nikkei 225. A stock can rise and still underperform its benchmark. That distinction determines the label.
 
----
+> **Data provenance**  
+> The saved outputs in [notebook 05](notebooks/05_model_comparison.ipynb) and [notebook 06](notebooks/06_lstm_model.ipynb) match the simulated stock and index series in [step 04](notebooks/04_feature_engineering.py). The first five closing prices match seed 7 and the next four daily index returns match seed 99 to the displayed precision. Treat the scores and demo as a pipeline demonstration. Predictive value for actual market returns remains unverified.
 
-## Project Overview
+[![Macro F1 across seven models in the saved run](results/figures/model_comparison.png)](#results)
 
-**SeismoFinance** is a machine learning project that investigates whether earthquake-related events in Japan can help predict short-term reactions in Japanese insurance stock prices.
-
-The project combines seismic event data, stock market data, and market index data to build a complete prediction pipeline for **Tokio Marine Holdings (`8766.T`)**, a major Japanese insurance company.
-
-The final model predicts the next-day abnormal return direction and converts it into a readable prototype signal:
-
-<p align="center">
-  <b>SELL</b> &nbsp;&nbsp; | &nbsp;&nbsp; <b>HOLD</b> &nbsp;&nbsp; | &nbsp;&nbsp; <b>BUY</b>
-</p>
-
-> This project is an academic decision-support prototype and should not be interpreted as financial advice.
-
----
-
-## Problem Statement
-
-Earthquakes are sudden external shocks that may influence financial markets through uncertainty, expected insurance claims, investor risk perception, and broader market volatility.
-
-Japan is a strong case study because it is highly exposed to seismic activity and has a developed stock market with publicly traded insurance companies.
-
-This project asks:
-
-```text
-Can earthquake-related data, combined with financial time-series indicators,
-help predict the next-day market reaction of a Japanese insurance stock?
-```
-
-The prediction task is formulated as a three-class classification problem:
-
-| Class | Signal | Interpretation |
-|---:|---|---|
-| 0 | SELL | Expected negative next-day abnormal return |
-| 1 | HOLD | Expected near-neutral next-day abnormal return |
-| 2 | BUY | Expected positive next-day abnormal return |
-
----
-
-## Project Objectives
-
-The main objectives of this project were to:
-
-- collect earthquake, stock, and market index data
-- clean and align datasets by Japanese trading dates
-- engineer seismic and financial time-series features
-- create Buy/Hold/Sell labels from next-day abnormal return
-- train and compare baseline machine learning models
-- train and evaluate an LSTM time-series model
-- convert model probabilities into a readable decision-support signal
-- document the full workflow through notebooks, source code, results, and a final poster
-
----
+The LSTM scored **0.3622 macro F1**, a gap of **0.0214** over Gradient Boosting. To isolate the contribution of earthquake data, the next experiment should compare the same model with and without those features on identical dates using verified inputs.
 
 ## Data Sources
 
-The project uses three main datasets:
+The intended historical inputs are listed below. Step 04 substitutes simulated data independently for each missing cleaned file.
 
 | Dataset | Source | Purpose |
 |---|---|---|
@@ -120,56 +55,6 @@ Detailed documentation:
 
 ---
 
-## Repository Structure
-
-```text
-avaia-seismofinance/
-├── data/
-│   ├── raw/
-│   ├── clean/
-│   └── processed/
-├── docs/
-│   ├── data_quality_report.md
-│   ├── data_sources.md
-│   ├── final_submission_checklist.md
-│   ├── future_work.md
-│   ├── methodology.md
-│   ├── model_architecture.md
-│   ├── problem_definition.md
-│   ├── results_summary.md
-│   └── team_contributions.md
-├── models/
-│   ├── lstm_model.keras
-│   └── scaler.pkl
-├── notebooks/
-│   ├── archive/
-│   ├── 01_data_collection_v2.ipynb
-│   ├── 02_preprocessing_v2.ipynb
-│   ├── 03_baseline_model.ipynb
-│   ├── 04_feature_engineering.py
-│   ├── 05_model_comparison.ipynb
-│   ├── 06_lstm_model.ipynb
-│   ├── 07_final_demo.ipynb
-│   └── EDA_visuals.py
-├── poster/
-│   └── final_poster_AVAIA.png
-├── results/
-│   ├── figures/
-│   └── metrics/
-├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── data_loader.py
-│   ├── features.py
-│   ├── labels.py
-│   └── signals.py
-├── README.md
-├── requirements.txt
-└── LICENSE
-```
-
----
-
 ## Methodology
 
 The project follows a full end-to-end machine learning workflow:
@@ -195,7 +80,7 @@ Full methodology:
 
 ## Data Cleaning
 
-The datasets came from different sources and required separate cleaning before they could be merged.
+The historical workflow prepares the inputs separately before merging them by date.
 
 ### Earthquake Data
 
@@ -226,7 +111,7 @@ Financial data was cleaned by:
 
 ## Feature Engineering
 
-The final dataset combines earthquake-related indicators with financial market features.
+The feature table combines earthquake-related indicators with financial market features.
 
 <table>
 <tr>
@@ -267,25 +152,15 @@ Together, these features represent both seismic event intensity and recent finan
 
 ## Target Creation
 
-The target variable is based on the **next-day abnormal return**.
+[Step 04](notebooks/04_feature_engineering.py) calls [build_labels](src/labels.py) with a fixed threshold of 0.005. The target is the next trading day's stock return minus the index return.
 
-```text
-0 = SELL
-1 = HOLD
-2 = BUY
-```
+| Class | Label | Difference in percentage points |
+| --- | --- | --- |
+| 0 | SELL | Below −0.5 |
+| 1 | HOLD | From −0.5 through +0.5 inclusive |
+| 2 | BUY | Above +0.5 |
 
-The labels were created using a threshold-based interpretation:
-
-| Signal | Meaning |
-|---|---|
-| SELL | Negative next-day abnormal return |
-| HOLD | Near-neutral next-day abnormal return |
-| BUY | Positive next-day abnormal return |
-
-This makes the final output easier to understand as a decision-support signal.
-
----
+These names describe model classes for coursework. They carry no investment recommendation.
 
 ## Model Architecture
 
@@ -357,31 +232,9 @@ The LSTM achieved the best macro F1-score among all tested models.
 | 6 | Logistic Regression | 0.3028 | 0.2959 | 0.3007 | 0.2942 |
 | 7 | Majority Baseline | 0.3353 | 0.1118 | 0.3333 | 0.1674 |
 
-### Key Finding
-
-The LSTM outperformed all traditional baseline models by macro F1-score, suggesting that sequential financial and seismic patterns provided useful information.
-
-However, the overall performance remained modest. This is expected because next-day stock direction is noisy and influenced by many factors beyond earthquake activity, including market sentiment, macroeconomic conditions, global events, and company-specific news.
-
-Full results summary:
-
-- [`docs/results_summary.md`](docs/results_summary.md)
-
----
+Macro F1 gives each of the three classes equal weight. The majority baseline achieves 33.53% accuracy while ignoring two classes, which explains its low macro F1. The rankings describe the [saved run](docs/results_summary.md) with the input limitation above.
 
 ## Visual Analysis
-
-### Model Comparison
-
-<p align="center">
-  <img src="results/figures/model_comparison.png" alt="Model Comparison by Macro F1-score" width="850"/>
-</p>
-
-<p align="center">
-  <i>The LSTM achieved the strongest macro F1-score compared to all tested models.</i>
-</p>
-
----
 
 ### LSTM Confusion Matrix
 
@@ -426,7 +279,7 @@ Full results summary:
 </p>
 
 <p align="center">
-  <i>Earthquake magnitude alone showed only a weak direct relationship with stock returns, supporting the use of richer engineered features.</i>
+  <i>Earthquake magnitude alone showed only a weak direct relationship with stock returns, in the displayed sample.</i>
 </p>
 
 ---
@@ -526,24 +379,10 @@ pip install -r requirements.txt
 
 ## Reproducible Workflow
 
-Run the project in this order:
-
-```text
-1. notebooks/01_data_collection_v2.ipynb
-2. notebooks/02_preprocessing_v2.ipynb
-3. notebooks/04_feature_engineering.py
-4. notebooks/05_model_comparison.ipynb
-5. notebooks/06_lstm_model.ipynb
-6. notebooks/07_final_demo.ipynb
-```
-
-Older development notebooks are stored in:
-
-```text
-notebooks/archive/
-```
-
----
+1. Run [collection](notebooks/01_data_collection_v2.ipynb) and [preprocessing](notebooks/02_preprocessing_v2.ipynb).
+2. Check that `data/clean/` contains `earthquakes_clean.csv`, `stock_clean.csv` and `market_clean.csv`. Verify dates and values against the source downloads before regenerating results.
+3. Run `python notebooks/04_feature_engineering.py` from the repository root. If you see “Using synthetic data”, restore the missing input and rerun this step before interpreting any scores as historical.
+4. Run [model comparison](notebooks/05_model_comparison.ipynb), [LSTM training](notebooks/06_lstm_model.ipynb) and [the demo](notebooks/07_final_demo.ipynb) in order. Use the model and scaler from the same run.
 
 ## Main Dependencies
 
@@ -578,21 +417,7 @@ Reusable project logic is stored in `src/`.
 
 ## Final Poster
 
-The final poster summarizes the full project pipeline: problem definition, objective, data sources, feature engineering, exploratory analysis, model architecture, training details, evaluation results, demo output, conclusion, and future work.
-
-It provides a compact visual overview of the project’s main contribution: combining earthquake-derived features with financial time-series indicators to create a prototype Buy/Hold/Sell decision-support signal for Japanese insurance stock reactions.
-
-<p align="center">
-  <img src="poster/final_poster_AVAIA.png" alt="SeismoFinance Final Poster" width="950"/>
-</p>
-
-The poster file is stored at:
-
-```text
-poster/final_poster_AVAIA.png
-```
-
----
+[![SeismoFinance project poster](poster/final_poster_AVAIA.png)](poster/final_poster_AVAIA.png)
 
 ## Team Contributions
 
@@ -677,13 +502,7 @@ Detailed future work:
 
 ## Conclusion
 
-SeismoFinance successfully demonstrates a complete seismic-financial prediction pipeline.
-
-The final LSTM model achieved the best macro F1-score among all tested models and produced a readable Buy/Hold/Sell prototype signal. Although the prediction task remains difficult, the project shows that earthquake-derived features can be integrated with financial indicators for academic decision-support modeling.
-
-The project also highlights an important finding: earthquake magnitude alone is not enough. Stronger modeling requires combining seismic summaries with financial time-series context.
-
----
+The pipeline turns a sequence of observations into three class probabilities. In the saved demo, BUY led with 41.45%, so even the highest-scoring class received less than half the probability mass. Verifying the inputs and testing on later dates are the first steps toward answering the research question.
 
 ## License
 
